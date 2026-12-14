@@ -29,9 +29,17 @@ namespace ktotoevent_kp.Views
 
                 if (user != null)
                 {
-                    MainWindow main = new MainWindow(user.FullName);
-                    main.Show();
-                    this.Close();
+                    var captchaWindow = new CaptchaWindow
+                    {
+                        Owner = this
+                    };
+
+                    if (captchaWindow.ShowDialog() == true)
+                    {
+                        MainWindow main = new MainWindow(user.FullName);
+                        main.Show();
+                        this.Close();
+                    }
                 }
                 else
                 {

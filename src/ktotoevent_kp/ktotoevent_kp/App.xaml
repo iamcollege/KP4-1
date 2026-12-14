@@ -3,5 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:ktotoevent_kp">
     <Application.Resources>
+        <ImageBrush x:Key="AppBackgroundBrush"
+                    ImageSource="/ktotoevent_kp;component/Assets/Images/app-background.png"
+                    Stretch="Fill" />
     </Application.Resources>
 </Application>

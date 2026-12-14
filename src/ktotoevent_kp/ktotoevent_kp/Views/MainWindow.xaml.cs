@@ -18,22 +18,22 @@ namespace ktotoevent_kp.Views
 
         private void MenuItem_Venues_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Content = null;
+            MainFrame.Navigate(new VenuesPage());
         }
 
         private void MenuItem_Clients_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Content = null;
+            MainFrame.Navigate(new ClientsPage());
         }
 
         private void MenuItem_Genres_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Content = null;
+            MainFrame.Navigate(new GenresPage());
         }
 
         private void MenuItem_Statuses_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Content = null;
+            MainFrame.Navigate(new StatusesPage());
         }
 
         private void MenuItem_Concerts_Click(object sender, RoutedEventArgs e)

@@ -1,18 +1,19 @@
 <Window x:Class="ktotoevent_kp.Views.RegistrationWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ГО ОРГАНИЗУЕМ КОНЦЕРТ? ЭВЕНТ" Height="450" Width="800" WindowStartupLocation="CenterScreen" Background="White">
-    <Grid>
+        Title="ГО ОРГАНИЗУЕМ КОНЦЕРТ?" Height="700" Width="1000" WindowStartupLocation="CenterScreen" Background="White"
+        FontFamily="/ktotoevent_kp;component/Assets/Fonts/#Multiround Pro">
+    <Grid Background="{StaticResource AppBackgroundBrush}">
         <!-- Оранжевая шапка -->
-        <Border Background="#FFE64B19" Height="100" VerticalAlignment="Top">
-            <TextBlock Text="КТОТО ЭВЕНТ" FontSize="40" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" />
+        <Border Height="100" VerticalAlignment="Top">
+            <Image Source="/ktotoevent_kp;component/Assets/Images/registration-header.png" Stretch="Fill" />
         </Border>
 
         <!-- Основной контент -->
-        <StackPanel Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="ДАВАЙ ЗНАКОМИТЬСЯ!" FontSize="24" FontWeight="Bold" Margin="0,0,0,10" />
-            <TextBlock Text="ПОМНИ, НАМ МОЖНО ДОВЕРИТЬ СВОИ ДАННЫЕ, МЫ СОБЛЮДАЕМ ЗАКОН!" FontSize="16" Margin="0,0,0,20" />
-            <TextBlock Text="НАШИ СЕРВЕРА СОВСЕМ НЕ В НИДЕРЛАНДАХ И МЫ СОВСЕМ НЕ БАНКРОТИМСЯ" FontSize="14" Foreground="Gray" TextWrapping="Wrap" Margin="0,0,0,30" />
+        <StackPanel Margin="20,120,20,20" VerticalAlignment="Top" HorizontalAlignment="Center">
+            <TextBlock Text="ДАВАЙ ЗНАКОМИТЬСЯ!" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,10" />
+            <TextBlock Text="ПОМНИ, НАМ МОЖНО ДОВЕРИТЬ СВОИ ДАННЫЕ, МЫ СОБЛЮДАЕМ ЗАКОН!" FontSize="16" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
+            <TextBlock Text="НАШИ СЕРВЕРА СОВСЕМ НЕ В НИДЕРЛАНДАХ И МЫ СОВСЕМ НЕ БАНКРОТИМСЯ" FontSize="14" Foreground="Gray" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,30" />
 
             <!-- Поля ввода -->
             <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
@@ -36,10 +37,5 @@
             </StackPanel>
         </StackPanel>
 
-        <!-- Оранжевые линии (фон) -->
-        <Canvas>
-            <Path Stroke="#FFE64B19" StrokeThickness="3" Data="M 0,250 Q 100,200 200,260 T 400,240 T 600,280 T 800,250" />
-            <Path Stroke="#FFE64B19" StrokeThickness="3" Data="M 0,350 Q 200,300 400,380 T 800,350" />
-        </Canvas>
     </Grid>
 </Window>

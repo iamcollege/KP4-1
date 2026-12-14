@@ -38,6 +38,8 @@
 
   <ItemGroup>
     <Compile Remove="Entity\Model1.Designer.cs" />
+    <Resource Include="Assets\Images\*.png" />
+    <Resource Include="Assets\Fonts\*.otf" />
     <PackageReference Include="EntityFramework" Version="6.4.4" />
   </ItemGroup>
 
