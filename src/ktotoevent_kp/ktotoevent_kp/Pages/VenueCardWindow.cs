@@ -34,6 +34,10 @@ namespace ktotoevent_kp.Pages
             chooseButton.Click += ChoosePhoto_Click;
             panel.Children.Add(chooseButton);
 
+            var deletePhotoButton = new Button { Content = "Удалить фото", Height = 34, Margin = new Thickness(0, 8, 0, 0) };
+            deletePhotoButton.Click += DeletePhoto_Click;
+            panel.Children.Add(deletePhotoButton);
+
             var closeButton = new Button { Content = "Закрыть", Height = 34, Margin = new Thickness(0, 8, 0, 0) };
             closeButton.Click += (sender, args) => Close();
             panel.Children.Add(closeButton);
@@ -56,6 +60,34 @@ namespace ktotoevent_kp.Pages
                 bitmap.EndInit();
                 bitmap.Freeze();
                 image.Source = bitmap;
+            }
+        }
+
+        private void DeletePhoto_Click(object sender, RoutedEventArgs e)
+        {
+            if (venue.Photo == null || venue.Photo.Length == 0)
+            {
+                MessageBox.Show("У этой площадки нет фотографии.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Удалить фотографию площадки?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                venue.Photo = null;
+                using (var db = new KtotoContext())
+                {
+                    db.Entry(venue).State = System.Data.Entity.EntityState.Modified;
+                    db.SaveChanges();
+                }
+                image.Source = null;
+                MessageBox.Show("Фотография удалена из базы данных.", "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось удалить фотографию: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
