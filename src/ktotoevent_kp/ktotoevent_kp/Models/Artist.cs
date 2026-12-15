@@ -17,6 +17,12 @@ namespace ktotoevent_kp.Models
 
         public int ID_Genre { get; set; }
 
+        [NotMapped]
+        public string GenreDisplay
+        {
+            get { return Genre == null ? "" : Genre.GenreName; }
+        }
+
         public decimal Fee { get; set; }
 
         [Required]

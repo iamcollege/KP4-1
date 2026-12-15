@@ -17,7 +17,9 @@
             <!-- Блок капчи -->
             <Border BorderBrush="#FFE64B19" BorderThickness="2" Padding="20" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock x:Name="TxtQuestion" FontSize="18" Text="Сколько будет 2 + 2?" HorizontalAlignment="Center" Margin="0,0,0,15" />
+                    <TextBlock Text="Введите символы с картинки" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,10" />
+                    <Image x:Name="CaptchaImage" Width="320" Height="90" HorizontalAlignment="Center" Stretch="None" Margin="0,0,0,10" />
+                    <Button Content="Обновить картинку" Width="170" Height="28" HorizontalAlignment="Center" Margin="0,0,0,15" Click="BtnRefresh_Click" />
                     <TextBox x:Name="TxtAnswer" Width="200" Height="35" Background="#E0E0E0" HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>

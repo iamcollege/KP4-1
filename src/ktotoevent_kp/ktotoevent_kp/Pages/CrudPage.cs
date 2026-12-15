@@ -31,7 +31,8 @@ namespace ktotoevent_kp.Pages
                 p.PropertyType == typeof(int) ||
                 p.PropertyType == typeof(decimal) ||
                 p.PropertyType == typeof(DateTime))
-                .Where(p => !(typeof(T) == typeof(Artist) && p.Name == "ID_Genre")))
+                .Where(p => !(typeof(T) == typeof(Artist) && p.Name == "ID_Genre"))
+                .Where(p => !(typeof(T) == typeof(Employee) && p.Name == "Password")))
             {
                 grid.Columns.Add(new DataGridTextColumn
                 {
@@ -47,7 +48,7 @@ namespace ktotoevent_kp.Pages
                 { "ID_Artist", "Код артиста" }, { "ID_Genre", "Код жанра" },
                 { "ID_Venue", "Код площадки" }, { "ID_Client", "Код клиента" },
                 { "ID_Employee", "Код сотрудника" }, { "ID_Status", "Код статуса" },
-                { "GenreName", "Жанр" }, { "StageName", "Сценическое имя" },
+                { "GenreName", "Жанр" }, { "GenreDisplay", "Жанр" }, { "StageName", "Сценическое имя" },
                 { "Fee", "Гонорар" }, { "Phone", "Телефон" },
                 { "VenueName", "Площадка" }, { "Address", "Адрес" },
                 { "Capacity", "Вместимость" }, { "RentalCost", "Стоимость аренды" },

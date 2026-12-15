@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Data.Entity;
 using ktotoevent_kp.Models;
 
 namespace ktotoevent_kp.Pages
