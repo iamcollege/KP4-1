@@ -1,7 +1,7 @@
 <Window x:Class="ktotoevent_kp.Views.CaptchaWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="РОБОТ СОЧИНИТ СИМФОНИЮ?" Height="600" Width="800" WindowStartupLocation="CenterScreen"
+         Title="РОБОТ СОЧИНИТ СИМФОНИЮ?" Height="600" Width="800" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
         FontFamily="/ktotoevent_kp;component/Assets/Fonts/#Multiround Pro">
     <Grid Background="{StaticResource AppBackgroundBrush}">
         <!-- Оранжевая шапка -->
