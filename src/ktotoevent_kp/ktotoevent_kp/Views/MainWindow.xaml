@@ -4,17 +4,17 @@
         Title="КТОТО ЭВЕНТ" Height="600" Width="1000" WindowStartupLocation="CenterScreen">
     <Grid Background="{StaticResource AppBackgroundBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" MinHeight="166.056"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
         <!-- Оранжевая шапка -->
-        <Border Grid.Row="0" Height="60">
-            <Image Source="/ktotoevent_kp;component/Assets/Images/main-header.png" Stretch="Fill" />
+        <Border Grid.Row="0" Margin="0,2,0,3">
+            <Image Source="/ktotoevent_kp;component/Assets/Images/main-header.png" Stretch="Fill" Margin="0,0,0,10" />
         </Border>
 
         <!-- Меню навигации -->
-        <Menu Grid.Row="0" VerticalAlignment="Bottom" Background="White">
+        <Menu Grid.Row="0" VerticalAlignment="Top" Background="White" Height="18" Margin="0,163,0,0" Grid.RowSpan="2">
             <MenuItem Header="Справочники">
                 <MenuItem Header="Артисты" Click="MenuItem_Artists_Click" />
                 <MenuItem Header="Площадки" Click="MenuItem_Venues_Click" />
@@ -27,6 +27,6 @@
         </Menu>
 
         <!-- Основная рабочая область -->
-        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" />
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Margin="0,166,0,0" Grid.RowSpan="2" />
     </Grid>
 </Window>
