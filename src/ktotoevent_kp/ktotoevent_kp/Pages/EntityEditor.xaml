@@ -1,0 +1,45 @@
+<Window x:Class="ktotoevent_kp.Pages.EntityEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование записи" Width="440" Height="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="15">
+            <TextBlock x:Name="StageNameLabel" Text="Название артиста" Margin="0,0,0,3" />
+            <TextBox x:Name="StageNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="GenreLabel" Text="Жанр" Margin="0,0,0,3" />
+            <ComboBox x:Name="GenreComboBox" DisplayMemberPath="GenreName" SelectedValuePath="ID_Genre" Margin="0,0,0,8" />
+            <TextBlock x:Name="FeeLabel" Text="Гонорар" Margin="0,0,0,3" />
+            <TextBox x:Name="FeeTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="PhoneLabel" Text="Телефон" Margin="0,0,0,3" />
+            <TextBox x:Name="PhoneTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="VenueNameLabel" Text="Название площадки" Margin="0,0,0,3" />
+            <TextBox x:Name="VenueNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="AddressLabel" Text="Адрес" Margin="0,0,0,3" />
+            <TextBox x:Name="AddressTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="CapacityLabel" Text="Вместимость" Margin="0,0,0,3" />
+            <TextBox x:Name="CapacityTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="RentalCostLabel" Text="Стоимость аренды" Margin="0,0,0,3" />
+            <TextBox x:Name="RentalCostTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="ClientNameLabel" Text="Клиент" Margin="0,0,0,3" />
+            <TextBox x:Name="ClientNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="EmailLabel" Text="Электронная почта" Margin="0,0,0,3" />
+            <TextBox x:Name="EmailTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="GenreNameLabel" Text="Название жанра" Margin="0,0,0,3" />
+            <TextBox x:Name="GenreNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="StatusNameLabel" Text="Название статуса" Margin="0,0,0,3" />
+            <TextBox x:Name="StatusNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="FullNameLabel" Text="ФИО" Margin="0,0,0,3" />
+            <TextBox x:Name="FullNameTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="PositionLabel" Text="Должность" Margin="0,0,0,3" />
+            <TextBox x:Name="PositionTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="LoginLabel" Text="Логин" Margin="0,0,0,3" />
+            <TextBox x:Name="LoginTextBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="PasswordLabel" Text="Пароль" Margin="0,0,0,3" />
+            <PasswordBox x:Name="PasswordBox" Margin="0,0,0,8" />
+            <TextBlock x:Name="RoleLabel" Text="Роль" Margin="0,0,0,3" />
+            <TextBox x:Name="RoleTextBox" Margin="0,0,0,8" />
+            <Button Content="Сохранить" Height="32" Margin="0,12,0,0" Click="Save_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

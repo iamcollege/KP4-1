@@ -1,0 +1,18 @@
+<Page x:Class="ktotoevent_kp.Pages.ArtistsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Артисты">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Добавить" Width="120" Height="34" Margin="0,0,8,0" Click="Add_Click" />
+            <Button Content="Изменить" Width="120" Height="34" Margin="0,0,8,0" Click="Edit_Click" />
+            <Button Content="Удалить" Width="120" Height="34" Click="Delete_Click" />
+        </StackPanel>
+        <DataGrid x:Name="ArtistsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код артиста" Binding="{Binding ID_Artist}" />
+                <DataGridTextColumn Header="Сценическое имя" Binding="{Binding StageName}" />
+                <DataGridTextColumn Header="Жанр" Binding="{Binding GenreDisplay}" />
+                <DataGridTextColumn Header="Гонорар" Binding="{Binding Fee}" />
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>
