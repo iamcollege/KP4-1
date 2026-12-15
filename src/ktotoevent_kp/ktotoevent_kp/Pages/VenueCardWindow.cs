@@ -1,55 +1,34 @@
 using System;
 using System.IO;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using ktotoevent_kp.Entity;
 
 namespace ktotoevent_kp.Pages
 {
-    public class VenueCardWindow : Window
+    public partial class VenueCardWindow : Window
     {
         private readonly Venue venue;
-        private readonly Image image = new Image { Width = 420, Height = 250, Stretch = System.Windows.Media.Stretch.Uniform };
 
         public VenueCardWindow(Venue selectedVenue)
         {
+            InitializeComponent();
             venue = selectedVenue;
-            Title = "Карточка площадки";
-            Width = 560;
-            Height = 620;
-            WindowStartupLocation = WindowStartupLocation.CenterOwner;
-
-            var panel = new StackPanel { Margin = new Thickness(20) };
-            panel.Children.Add(new TextBlock { Text = venue.VenueName, FontSize = 24, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 12) });
-            panel.Children.Add(new TextBlock { Text = "Адрес: " + venue.Address, FontSize = 16, Margin = new Thickness(0, 0, 0, 6) });
-            panel.Children.Add(new TextBlock { Text = "Вместимость: " + venue.Capacity, FontSize = 16, Margin = new Thickness(0, 0, 0, 6) });
-            panel.Children.Add(new TextBlock { Text = "Стоимость аренды: " + venue.RentalCost.ToString("N2") + " руб.", FontSize = 16, Margin = new Thickness(0, 0, 0, 15) });
-
-            var imageBorder = new Border { BorderBrush = System.Windows.Media.Brushes.Gray, BorderThickness = new Thickness(1), Padding = new Thickness(5), Child = image };
-            panel.Children.Add(imageBorder);
-
-            var chooseButton = new Button { Content = "Выбрать фото", Height = 34, Margin = new Thickness(0, 15, 0, 0) };
-            chooseButton.Click += ChoosePhoto_Click;
-            panel.Children.Add(chooseButton);
-
-            var deletePhotoButton = new Button { Content = "Удалить фото", Height = 34, Margin = new Thickness(0, 8, 0, 0) };
-            deletePhotoButton.Click += DeletePhoto_Click;
-            panel.Children.Add(deletePhotoButton);
-
-            var closeButton = new Button { Content = "Закрыть", Height = 34, Margin = new Thickness(0, 8, 0, 0) };
-            closeButton.Click += (sender, args) => Close();
-            panel.Children.Add(closeButton);
-
-            Content = panel;
+            VenueNameTextBlock.Text = venue.VenueName;
+            AddressTextBlock.Text = "Адрес: " + venue.Address;
+            CapacityTextBlock.Text = "Вместимость: " + venue.Capacity;
+            RentalCostTextBlock.Text = "Стоимость аренды: " + venue.RentalCost.ToString("N2") + " руб.";
             ShowPhoto();
         }
 
         private void ShowPhoto()
         {
             if (venue.Photo == null || venue.Photo.Length == 0)
+            {
+                VenueImage.Source = null;
                 return;
+            }
 
             using (var stream = new MemoryStream(venue.Photo))
             {
@@ -59,7 +38,7 @@ namespace ktotoevent_kp.Pages
                 bitmap.StreamSource = stream;
                 bitmap.EndInit();
                 bitmap.Freeze();
-                image.Source = bitmap;
+                VenueImage.Source = bitmap;
             }
         }
 
@@ -82,7 +61,7 @@ namespace ktotoevent_kp.Pages
                     db.Entry(venue).State = System.Data.Entity.EntityState.Modified;
                     db.SaveChanges();
                 }
-                image.Source = null;
+                VenueImage.Source = null;
                 MessageBox.Show("Фотография удалена из базы данных.", "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -116,6 +95,11 @@ namespace ktotoevent_kp.Pages
             {
                 MessageBox.Show("Не удалось сохранить фотографию: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }

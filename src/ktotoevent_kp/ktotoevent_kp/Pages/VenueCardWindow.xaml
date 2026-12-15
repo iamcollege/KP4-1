@@ -1,0 +1,20 @@
+<Window x:Class="ktotoevent_kp.Pages.VenueCardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка площадки" Width="560" Height="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="VenueNameTextBlock" FontSize="24" FontWeight="Bold" Margin="0,0,0,12" />
+            <TextBlock x:Name="AddressTextBlock" FontSize="16" Margin="0,0,0,6" />
+            <TextBlock x:Name="CapacityTextBlock" FontSize="16" Margin="0,0,0,6" />
+            <TextBlock x:Name="RentalCostTextBlock" FontSize="16" Margin="0,0,0,15" />
+            <Border BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Image x:Name="VenueImage" Width="420" Height="250" Stretch="Uniform" />
+            </Border>
+            <Button Content="Выбрать фото" Height="34" Margin="0,15,0,0" Click="ChoosePhoto_Click" />
+            <Button Content="Удалить фото" Height="34" Margin="0,8,0,0" Click="DeletePhoto_Click" />
+            <Button Content="Закрыть" Height="34" Margin="0,8,0,0" Click="Close_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

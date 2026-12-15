@@ -1,0 +1,27 @@
+<Window x:Class="ktotoevent_kp.Pages.ConcertEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование концерта" Width="480" Height="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="15">
+            <TextBlock Text="Название концерта" Margin="0,0,0,3" />
+            <TextBox x:Name="TitleTextBox" Margin="0,0,0,8" />
+            <TextBlock Text="Дата мероприятия" Margin="0,0,0,3" />
+            <TextBox x:Name="EventDateTextBox" Margin="0,0,0,8" />
+            <TextBlock Text="Цена билета" Margin="0,0,0,3" />
+            <TextBox x:Name="TicketPriceTextBox" Margin="0,0,0,8" />
+            <TextBlock Text="Статус" Margin="0,0,0,3" />
+            <ComboBox x:Name="StatusComboBox" DisplayMemberPath="StatusName" SelectedValuePath="ID_Status" Margin="0,0,0,8" />
+            <TextBlock Text="Артист" Margin="0,0,0,3" />
+            <ComboBox x:Name="ArtistComboBox" DisplayMemberPath="StageName" SelectedValuePath="ID_Artist" Margin="0,0,0,8" />
+            <TextBlock Text="Площадка" Margin="0,0,0,3" />
+            <ComboBox x:Name="VenueComboBox" DisplayMemberPath="VenueName" SelectedValuePath="ID_Venue" Margin="0,0,0,8" />
+            <TextBlock Text="Клиент" Margin="0,0,0,3" />
+            <ComboBox x:Name="ClientComboBox" DisplayMemberPath="ClientName" SelectedValuePath="ID_Client" Margin="0,0,0,8" />
+            <TextBlock Text="Сотрудник" Margin="0,0,0,3" />
+            <ComboBox x:Name="EmployeeComboBox" DisplayMemberPath="FullName" SelectedValuePath="ID_Employee" Margin="0,0,0,8" />
+            <Button Content="Сохранить" Height="34" Margin="0,12,0,0" Click="Save_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>
