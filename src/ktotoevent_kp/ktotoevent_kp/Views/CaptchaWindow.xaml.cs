@@ -19,7 +19,7 @@ namespace ktotoevent_kp.Views
 
         private void GenerateCaptcha()
         {
-            const string symbols = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            const string symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
             char[] code = new char[5];
             for (int i = 0; i < code.Length; i++)
                 code[i] = symbols[_random.Next(symbols.Length)];
