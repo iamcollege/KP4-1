@@ -82,6 +82,7 @@
           <Property Name="Address" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="Capacity" Type="int" Nullable="false" />
           <Property Name="RentalCost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Photo" Type="varbinary" MaxLength="Max" />
         </EntityType>
         <Association Name="FK__Artists__ID_Genr__3E52440B">
           <End Role="Genres" Type="Self.Genres" Multiplicity="1" />
@@ -282,6 +283,7 @@
           <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Capacity" Type="Int32" Nullable="false" />
           <Property Name="RentalCost" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Photo" Type="Binary" MaxLength="Max" />
           <NavigationProperty Name="Concerts" Relationship="Self.FK__Concerts__ID_Ven__46E78A0C" FromRole="Venues" ToRole="Concerts" />
         </EntityType>
         <Association Name="FK__Artists__ID_Genr__3E52440B">
@@ -479,6 +481,7 @@
                 <ScalarProperty Name="Address" ColumnName="Address" />
                 <ScalarProperty Name="Capacity" ColumnName="Capacity" />
                 <ScalarProperty Name="RentalCost" ColumnName="RentalCost" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

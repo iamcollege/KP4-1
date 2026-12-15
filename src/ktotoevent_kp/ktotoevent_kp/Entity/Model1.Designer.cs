@@ -37,6 +37,7 @@ namespace ktotoevent_kp.Entity
         public string Address { get; set; }
         public int Capacity { get; set; }
         public decimal RentalCost { get; set; }
+        public byte[] Photo { get; set; }
         public virtual ICollection<Concert> Concerts { get; set; }
     }
 

@@ -32,7 +32,8 @@ namespace ktotoevent_kp.Pages
                 p.PropertyType == typeof(decimal) ||
                 p.PropertyType == typeof(DateTime))
                 .Where(p => !(typeof(T) == typeof(Artist) && p.Name == "ID_Genre"))
-                .Where(p => !(typeof(T) == typeof(Employee) && p.Name == "Password")))
+                .Where(p => !(typeof(T) == typeof(Employee) && p.Name == "Password"))
+                .Where(p => p.Name != "Photo"))
             {
                 grid.Columns.Add(new DataGridTextColumn
                 {
