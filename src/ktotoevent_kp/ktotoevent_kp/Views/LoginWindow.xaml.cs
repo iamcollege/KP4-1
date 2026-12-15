@@ -36,6 +36,7 @@ namespace ktotoevent_kp.Views
 
                     if (captchaWindow.ShowDialog() == true)
                     {
+                        App.CurrentUser = user;
                         MainWindow main = new MainWindow(user.FullName);
                         main.Show();
                         this.Close();

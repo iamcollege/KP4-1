@@ -9,6 +9,11 @@ namespace ktotoevent_kp.Views
         {
             InitializeComponent();
             Title = $"КТОТО ЭВЕНТ - Добро пожаловать, {fullName}";
+            var employeesMenuItem = (System.Windows.Controls.MenuItem)FindName("EmployeesMenuItem");
+            employeesMenuItem.Visibility = App.CurrentUser != null &&
+                string.Equals(App.CurrentUser.Role, "Администратор", System.StringComparison.OrdinalIgnoreCase)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
         }
 
         private void MenuItem_Artists_Click(object sender, RoutedEventArgs e)
@@ -39,6 +44,18 @@ namespace ktotoevent_kp.Views
         private void MenuItem_Concerts_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new ConcertsPage());
+        }
+
+        private void MenuItem_Employees_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.CurrentUser == null ||
+                !string.Equals(App.CurrentUser.Role, "Администратор", System.StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Доступ разрешён только администраторам.", "Доступ запрещён", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MainFrame.Navigate(new EmployeesPage());
         }
 
         private void BtnExit_Click(object sender, RoutedEventArgs e)

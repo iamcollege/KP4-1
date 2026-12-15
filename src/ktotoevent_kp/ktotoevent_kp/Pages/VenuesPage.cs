@@ -1,18 +1,12 @@
 using System.Linq;
+using ktotoevent_kp.Models;
 
 namespace ktotoevent_kp.Pages
 {
-    public class VenuesPage : ReferencePage
+    public class VenuesPage : CrudPage<Venue>
     {
         public VenuesPage()
-            : base("Площадки", db => db.Venues.Select(v => new
-            {
-                v.ID_Venue,
-                Площадка = v.VenueName,
-                Адрес = v.Address,
-                Вместимость = v.Capacity,
-                СтоимостьАренды = v.RentalCost
-            }).ToList())
+            : base("Площадки", db => db.Venues.ToList(), item => new EntityEditor(item))
         {
         }
     }

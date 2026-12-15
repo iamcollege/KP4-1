@@ -1,15 +1,12 @@
 using System.Linq;
+using ktotoevent_kp.Models;
 
 namespace ktotoevent_kp.Pages
 {
-    public class GenresPage : ReferencePage
+    public class GenresPage : CrudPage<Genre>
     {
         public GenresPage()
-            : base("Жанры", db => db.Genres.Select(g => new
-            {
-                g.ID_Genre,
-                Жанр = g.GenreName
-            }).ToList())
+            : base("Жанры", db => db.Genres.ToList(), item => new EntityEditor(item))
         {
         }
     }

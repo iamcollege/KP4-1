@@ -1,15 +1,12 @@
 using System.Linq;
+using ktotoevent_kp.Models;
 
 namespace ktotoevent_kp.Pages
 {
-    public class StatusesPage : ReferencePage
+    public class StatusesPage : CrudPage<Status>
     {
         public StatusesPage()
-            : base("Статусы", db => db.Statuses.Select(s => new
-            {
-                s.ID_Status,
-                Статус = s.StatusName
-            }).ToList())
+            : base("Статусы", db => db.Statuses.ToList(), item => new EntityEditor(item))
         {
         }
     }
