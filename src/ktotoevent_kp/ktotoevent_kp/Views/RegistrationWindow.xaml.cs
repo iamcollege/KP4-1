@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Windows;
-using ktotoevent_kp.Models;
+using ktotoevent_kp.Entity;
 
 namespace ktotoevent_kp.Views
 {

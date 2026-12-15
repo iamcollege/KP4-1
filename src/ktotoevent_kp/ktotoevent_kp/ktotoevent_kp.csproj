@@ -39,6 +39,9 @@
   <ItemGroup>
     <Resource Include="Assets\Images\*.png" />
     <Resource Include="Assets\Fonts\*.otf" />
+    <Compile Remove="Models\**\*.cs" />
+    <EntityDeploy Include="Entity\Model1.edmx" />
+    <None Include="Entity\Model1.edmx.diagram" />
     <PackageReference Include="EntityFramework" Version="6.4.4" />
   </ItemGroup>
 

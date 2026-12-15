@@ -63,6 +63,8 @@ namespace ktotoevent_kp.Entity
         public string FullName { get; set; }
         [StringLength(100)]
         public string Email { get; set; }
+        [NotMapped]
+        public string FIO { get { return FullName; } set { FullName = value; } }
         [Required, StringLength(100)]
         public string Position { get; set; }
         [Required, StringLength(50)]
