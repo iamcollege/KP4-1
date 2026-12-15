@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using ktotoevent_kp.Entity;
+using ktotoevent_kp.Security;
 
 namespace ktotoevent_kp.Views
 {
@@ -25,7 +26,8 @@ namespace ktotoevent_kp.Views
 
             using (var db = new KtotoContext())
             {
-                var user = db.Employees.FirstOrDefault(u => u.Login == login && u.Password == password);
+                string passwordHash = PasswordHasher.Sha256(password);
+                var user = db.Employees.FirstOrDefault(u => u.Login == login && u.Password == passwordHash);
 
                 if (user != null)
                 {

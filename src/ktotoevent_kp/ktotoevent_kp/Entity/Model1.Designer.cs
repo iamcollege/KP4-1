@@ -70,7 +70,7 @@ namespace ktotoevent_kp.Entity
         public string Position { get; set; }
         [Required, StringLength(50)]
         public string Login { get; set; }
-        [Required, StringLength(100)]
+        [Required, StringLength(64)]
         public string Password { get; set; }
         [Required, StringLength(30)]
         public string Role { get; set; }

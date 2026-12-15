@@ -64,7 +64,25 @@ namespace ktotoevent_kp.Pages
         private void Reload() { using (var db = new KtotoContext()) grid.ItemsSource = load(db); }
         private void Add(object s, RoutedEventArgs e) { Save(new T()); }
         private void Edit(object s, RoutedEventArgs e) { var item = grid.SelectedItem as T; if (item == null) return; Save(item); }
-        private void Save(T item) { var w = editor(item); if (w.ShowDialog() != true) return; using (var db = new KtotoContext()) { if (item.GetType().GetProperties().Any(p => p.Name.StartsWith("ID_") && (int)p.GetValue(item) == 0)) db.Set<T>().Add(item); else db.Entry(item).State = EntityState.Modified; db.SaveChanges(); } Reload(); }
-        private void Delete(object s, RoutedEventArgs e) { var item = grid.SelectedItem as T; if (item == null || MessageBox.Show("Удалить запись?", "Подтверждение", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return; using (var db = new KtotoContext()) { db.Entry(item).State = EntityState.Deleted; db.SaveChanges(); } Reload(); }
+        private void Save(T item)
+        {
+            var w = editor(item);
+            if (w.ShowDialog() != true) return;
+            try
+            {
+                using (var db = new KtotoContext())
+                {
+                    if (item.GetType().GetProperties().Any(p => p.Name.StartsWith("ID_") && p.Name != "ID_Genre" && (int)p.GetValue(item) == 0)) db.Set<T>().Add(item);
+                    else db.Entry(item).State = item.GetType() == typeof(Artist) && ((Artist)(object)item).ID_Artist == 0 ? EntityState.Added : EntityState.Modified;
+                    db.SaveChanges();
+                }
+                Reload();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось сохранить запись: " + ex.Message, "Ошибка сохранения", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void Delete(object s, RoutedEventArgs e) { var item = grid.SelectedItem as T; if (item == null || MessageBox.Show("Удалить запись?", "Подтверждение", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return; try { using (var db = new KtotoContext()) { db.Entry(item).State = EntityState.Deleted; db.SaveChanges(); } Reload(); } catch (Exception ex) { MessageBox.Show("Не удалось удалить запись: " + ex.Message, "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Error); } }
     }
 }

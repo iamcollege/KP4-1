@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using ktotoevent_kp.Entity;
+using ktotoevent_kp.Security;
 
 namespace ktotoevent_kp.Views
 {
@@ -25,30 +26,39 @@ namespace ktotoevent_kp.Views
                 return;
             }
 
-            using (var db = new KtotoContext())
+            try
             {
-                // Проверка на существование логина
-                if (db.Employees.Any(u => u.Login == login))
+                using (var db = new KtotoContext())
                 {
-                    MessageBox.Show("Пользователь с таким логином уже существует!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
+                    // Проверка на существование логина
+                    if (db.Employees.Any(u => u.Login == login))
+                    {
+                        MessageBox.Show("Пользователь с таким логином уже существует!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    // Новые пользователи регистрируются как стажёры.
+                    string role = "Стажёр";
+                    var newUser = new Employee
+                    {
+                        FIO = fio,
+                        Email = email,
+                        Position = "Стажёр",
+                        Login = login,
+                        Password = PasswordHasher.Sha256(password),
+                        Role = role
+                    };
+
+                    db.Employees.Add(newUser);
+                    db.SaveChanges();
+
+                    MessageBox.Show("Регистрация прошла успешно! Теперь вы можете войти.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    Close();
                 }
-
-                // Создание пользователя (Администратор по умолчанию для первого пользователя, иначе Менеджер)
-                var newUser = new Employee
-                {
-                    FIO = fio,
-                    Email = email,
-                    Login = login,
-                    Password = password, // В реальном проекте нужно хеширование!
-                    Role = db.Employees.Any() ? "Менеджер" : "Администратор"
-                };
-
-                db.Employees.Add(newUser);
-                db.SaveChanges();
-
-                MessageBox.Show("Регистрация прошла успешно! Теперь вы можете войти.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось завершить регистрацию: " + ex.Message, "Ошибка регистрации", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

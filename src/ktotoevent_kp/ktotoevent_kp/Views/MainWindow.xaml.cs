@@ -18,26 +18,31 @@ namespace ktotoevent_kp.Views
 
         private void MenuItem_Artists_Click(object sender, RoutedEventArgs e)
         {
+            if (!CanOpenDirectory()) return;
             MainFrame.Navigate(new ArtistsPage());
         }
 
         private void MenuItem_Venues_Click(object sender, RoutedEventArgs e)
         {
+            if (!CanOpenDirectory()) return;
             MainFrame.Navigate(new VenuesPage());
         }
 
         private void MenuItem_Clients_Click(object sender, RoutedEventArgs e)
         {
+            if (!CanOpenDirectory()) return;
             MainFrame.Navigate(new ClientsPage());
         }
 
         private void MenuItem_Genres_Click(object sender, RoutedEventArgs e)
         {
+            if (!CanOpenDirectory()) return;
             MainFrame.Navigate(new GenresPage());
         }
 
         private void MenuItem_Statuses_Click(object sender, RoutedEventArgs e)
         {
+            if (!CanOpenDirectory()) return;
             MainFrame.Navigate(new StatusesPage());
         }
 
@@ -56,6 +61,18 @@ namespace ktotoevent_kp.Views
             }
 
             MainFrame.Navigate(new EmployeesPage());
+        }
+
+        private bool CanOpenDirectory()
+        {
+            if (App.CurrentUser != null &&
+                (string.Equals(App.CurrentUser.Role, "Менеджер", System.StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(App.CurrentUser.Role, "Администратор", System.StringComparison.OrdinalIgnoreCase)))
+                return true;
+
+            MessageBox.Show("Чтобы просматривать справочники, необходимо быть менеджером.",
+                "Доступ запрещён", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return false;
         }
 
         private void BtnExit_Click(object sender, RoutedEventArgs e)
