@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Data.Entity;
-using ktotoevent_kp.Models;
+using ktotoevent_kp.Entity;
 
 namespace ktotoevent_kp.Pages
 {

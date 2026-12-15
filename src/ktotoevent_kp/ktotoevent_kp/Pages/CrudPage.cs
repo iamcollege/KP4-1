@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
-using ktotoevent_kp.Models;
+using ktotoevent_kp.Entity;
 
 namespace ktotoevent_kp.Pages
 {
