@@ -58,7 +58,18 @@ namespace ktotoevent_kp.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Не удалось завершить регистрацию: " + ex.Message, "Ошибка регистрации", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (App.IsDatabaseConnectionError(ex))
+                {
+                    MessageBox.Show(
+                        "Нет подключения к базе данных. Проверьте, запущен ли сервер базы данных и доступна ли сеть.",
+                        "База данных недоступна",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+                else
+                {
+                    MessageBox.Show("Не удалось завершить регистрацию: " + ex.Message, "Ошибка регистрации", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 

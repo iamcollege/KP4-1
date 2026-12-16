@@ -23,7 +23,7 @@
 
             <!-- Кнопки -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="ВОЙТИ" Width="120" Height="40" Background="#FFE64B19" Foreground="White" FontWeight="Bold" Margin="0,0,20,0" Click="BtnLogin_Click" />
+                <Button x:Name="BtnLogin" Content="ВОЙТИ" Width="120" Height="40" Background="#FFE64B19" Foreground="White" FontWeight="Bold" Margin="0,0,20,0" Click="BtnLogin_Click" />
                 <Button Content="РЕГИСТРАЦИЯ" Width="150" Height="40" Background="Black" Foreground="#FFE64B19" FontWeight="Bold" Click="BtnRegister_Click" />
             </StackPanel>
         </StackPanel>

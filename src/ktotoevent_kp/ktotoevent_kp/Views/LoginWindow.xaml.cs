@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
 using System.Windows;
+using System.Threading.Tasks;
+using System.Data.Entity.Core;
+using System.Data.SqlClient;
 using ktotoevent_kp.Entity;
 using ktotoevent_kp.Security;
 
@@ -13,7 +16,7 @@ namespace ktotoevent_kp.Views
             InitializeComponent();
         }
 
-        private void BtnLogin_Click(object sender, RoutedEventArgs e)
+        private async void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
             string login = txtLogin.Text.Trim();
             string password = txtPassword.Password.Trim();
@@ -24,10 +27,15 @@ namespace ktotoevent_kp.Views
                 return;
             }
 
-            using (var db = new KtotoContext())
+            BtnLogin.IsEnabled = false;
+            try
             {
                 string passwordHash = PasswordHasher.Sha256(password);
-                var user = db.Employees.FirstOrDefault(u => u.Login == login && u.Password == passwordHash);
+                var user = await Task.Run(() =>
+                {
+                    using (var db = new KtotoContext())
+                        return db.Employees.FirstOrDefault(u => u.Login == login && u.Password == passwordHash);
+                });
 
                 if (user != null)
                 {
@@ -49,6 +57,37 @@ namespace ktotoevent_kp.Views
                     MessageBox.Show("Неверный логин или пароль!", "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+            catch (EntityException ex)
+            {
+                ShowDatabaseError(ex);
+            }
+            catch (SqlException ex)
+            {
+                ShowDatabaseError(ex);
+            }
+            catch (Exception ex)
+            {
+                // Не оставляем async void без явного сообщения пользователю.
+                MessageBox.Show(
+                    "Не удалось выполнить вход: " + ex.Message,
+                    "Ошибка входа",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                if (IsVisible)
+                    BtnLogin.IsEnabled = true;
+            }
+        }
+
+        private static void ShowDatabaseError(Exception exception)
+        {
+            MessageBox.Show(
+                "Нет подключения к базе данных. Проверьте, запущен ли SQL Server и доступна ли сеть.\n\n",
+                "База данных недоступна",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
         }
 
         private void BtnRegister_Click(object sender, RoutedEventArgs e)
